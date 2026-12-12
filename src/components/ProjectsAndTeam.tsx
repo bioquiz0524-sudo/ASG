@@ -85,7 +85,7 @@ function TeamMemberCard({ member }: { member: SiteContent['team']['members'][num
 
   return (
     <article className="bg-white border border-[#D8DEE4] rounded-[6px] overflow-hidden flex flex-col">
-      <div className="aspect-[3/4] bg-[#22272E] border-b border-[#D8DEE4] overflow-hidden">
+      <div className="aspect-[3/4] bg-[#F1F3F5] border-b border-[#D8DEE4] overflow-hidden">
         {!imgFailed ? (
           <img
             src={member.image}
@@ -152,9 +152,9 @@ export function ProjectsAndTeam({ projects, team }: ProjectsAndTeamProps) {
           </div>
 
           {/* A) Full-width Director Featured Card */}
-          <article className="bg-[#22272E] border border-[#D8DEE4] rounded-[6px] overflow-hidden mb-8">
+          <article className="bg-[#F1F3F5] border border-[#D8DEE4] rounded-[6px] overflow-hidden mb-8">
             <div className="grid grid-cols-1 md:grid-cols-12 items-stretch">
-              <div className="md:col-span-4 lg:col-span-3 bg-[#22272E] border-b md:border-b-0 md:border-r border-[#D8DEE4] overflow-hidden min-h-[280px]">
+              <div className="md:col-span-4 lg:col-span-3 bg-[#F1F3F5] border-b md:border-b-0 md:border-r border-[#D8DEE4] overflow-hidden min-h-[280px]">
                 {!directorImgFailed ? (
                   <img
                     src="/src/assets/images/webp/director.webp"

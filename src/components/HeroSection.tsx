@@ -85,8 +85,8 @@ export function HeroSection({ lang, content, onPrimaryClick }: HeroSectionProps)
 
           {/* Right Column (45% -> 5 of 12 cols) */}
           <div className="lg:col-span-5 flex">
-            <div className="w-full flex flex-col bg-[#22272E] border border-[#D8DEE4] rounded-[6px] overflow-hidden">
-              <div className="relative flex-1 min-h-[340px] sm:min-h-[420px] lg:min-h-[440px] bg-[#22272E] flex items-end justify-center overflow-hidden">
+            <div className="w-full flex flex-col bg-[#F1F3F5] border border-[#D8DEE4] rounded-[6px] overflow-hidden">
+              <div className="relative flex-1 min-h-[340px] sm:min-h-[420px] lg:min-h-[440px] bg-[#F1F3F5] flex items-end justify-center overflow-hidden">
                 {!imgError ? (
                   <img
                     src="/src/assets/images/webp/director.webp"
