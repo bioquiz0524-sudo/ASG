@@ -68,7 +68,6 @@ export default function App() {
 
       <main>
         <HeroSection
-          lang={lang}
           content={activeContent.hero}
           onPrimaryClick={scrollToLeadForm}
         />

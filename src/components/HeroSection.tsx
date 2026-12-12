@@ -1,40 +1,14 @@
 import { useState } from 'react';
-import { ArrowRight, Download, Building2 } from 'lucide-react';
-import { Language, SiteContent } from '../i18n/content';
+import { ArrowRight, Building2 } from 'lucide-react';
+import { SiteContent } from '../i18n/content';
 
 interface HeroSectionProps {
-  lang: Language;
   content: SiteContent['hero'];
   onPrimaryClick: () => void;
 }
 
-export function HeroSection({ lang, content, onPrimaryClick }: HeroSectionProps) {
-  const [downloading, setDownloading] = useState(false);
+export function HeroSection({ content, onPrimaryClick }: HeroSectionProps) {
   const [imgError, setImgError] = useState(false);
-
-  const handleDownloadPdf = async () => {
-    if (downloading) return;
-    setDownloading(true);
-    try {
-      const response = await fetch(`/api/presentation?lang=${lang}`);
-      if (!response.ok) {
-        throw new Error('Failed to generate presentation');
-      }
-      const blob = await response.blob();
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = `Astana_Service_Group_Presentation_${lang.toUpperCase()}.pdf`;
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-      URL.revokeObjectURL(url);
-    } catch (err) {
-      console.error('Presentation download error:', err);
-    } finally {
-      setDownloading(false);
-    }
-  };
 
   return (
     <section id="top" className="bg-white border-b border-[#D8DEE4]">
@@ -65,16 +39,6 @@ export function HeroSection({ lang, content, onPrimaryClick }: HeroSectionProps)
               >
                 <span>{content.primaryCta}</span>
                 <ArrowRight className="w-4 h-4 shrink-0" />
-              </button>
-
-              <button
-                type="button"
-                onClick={handleDownloadPdf}
-                disabled={downloading}
-                className="inline-flex items-center justify-center gap-2.5 px-5 py-3.5 text-sm sm:text-[15px] font-semibold text-[#14171A] bg-white hover:bg-[#F1F3F5] border border-[#D8DEE4] rounded-[6px] transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14171A]"
-              >
-                <Download className="w-4 h-4 shrink-0 text-[#E63926]" />
-                <span>{downloading ? content.downloadingPdf : content.secondaryCta}</span>
               </button>
             </div>
 
