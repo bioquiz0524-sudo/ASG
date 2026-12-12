@@ -1,0 +1,6 @@
+{
+  "name": "Astana Service Group — B2B Строительство и Генподряд",
+  "description": "ТОО «Астана Сервис Групп» (БИН 210140038340): генеральный подряд, монолитное строительство, инженерные сети и коммерческий Fit-out по всему Казахстану.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
